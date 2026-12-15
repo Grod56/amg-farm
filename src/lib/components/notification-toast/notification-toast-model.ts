@@ -7,12 +7,12 @@ import {
 } from "@mvc-react/mvc";
 
 export type ToastNotificationType = "success" | "failure" | "info";
-export interface NotificationToastModelView {
+export type NotificationToastModelView = {
 	typeToToastTypeMap: Map<unknown, ToastNotificationType>;
 	notification: Notification<unknown> | null;
 	open: boolean;
 	wasDisplayed: boolean;
-}
+};
 
 export type NotificationToastModelInteraction =
 	| ModelInteraction<"OPEN">

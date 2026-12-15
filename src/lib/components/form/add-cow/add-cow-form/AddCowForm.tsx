@@ -1,3 +1,5 @@
+"use client";
+
 import { Notification } from "@/lib/types/models/notification";
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { useState } from "react";

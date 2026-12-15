@@ -1,3 +1,5 @@
+"use client";
+
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { LivestockContentModel } from "./livestock-content-model";
 import AddCowDialog from "@/lib/components/form/add-cow/AddCowDialog";

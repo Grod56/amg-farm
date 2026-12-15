@@ -6,10 +6,10 @@ import {
 	ModelInteraction,
 } from "@mvc-react/mvc";
 
-export interface RemoveCowDialogModelView {
+export type RemoveCowDialogModelView = {
 	shown: boolean;
 	cow: CowModel;
-}
+};
 
 export type RemoveCowDialogModelInteraction =
 	| ModelInteraction<"SUBMIT">

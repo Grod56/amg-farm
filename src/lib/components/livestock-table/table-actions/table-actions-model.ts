@@ -7,12 +7,12 @@ import {
 	ModelInteraction,
 } from "@mvc-react/mvc";
 
-export interface TableActionsModelView {
+export type TableActionsModelView = {
 	locations: Location[];
 	selectedLocation: Location;
 	selectedCow: CowModel | undefined;
 	isPending: boolean;
-}
+};
 
 export type TableActionsModelInteraction =
 	| ModelInteraction<"ADD">

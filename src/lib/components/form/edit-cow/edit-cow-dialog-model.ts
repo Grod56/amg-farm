@@ -8,13 +8,13 @@ import {
 	ModelInteraction,
 } from "@mvc-react/mvc";
 
-export interface EditCowDialogModelView {
+export type EditCowDialogModelView = {
 	shown: boolean;
 	cowToBeEdited: CowModel;
 	locations: Location[];
 	cowTypes: { type: CowType }[];
 	formTools: EditCowFormTools;
-}
+};
 
 export type EditCowDialogModelInteraction =
 	| ModelInteraction<"CLOSE">

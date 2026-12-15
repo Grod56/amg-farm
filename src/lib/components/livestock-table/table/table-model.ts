@@ -6,10 +6,10 @@ import {
 	ModelInteraction,
 } from "@mvc-react/mvc";
 
-export interface TableModelView {
+export type TableModelView = {
 	cattle: CowModel[];
 	selectedCow: CowModel | undefined;
-}
+};
 
 export type TableModelInteraction =
 	| InputModelInteraction<"SELECT_COW", { cow: CowModel }>

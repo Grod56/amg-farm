@@ -3,9 +3,9 @@ import { InitializedModel, ReadonlyModel } from "@mvc-react/mvc";
 import { LivestockNotificationType } from "../Livestock";
 import { NotifierModel } from "@/lib/types/models/notifier";
 
-export interface LivestockContentModelView {
+export type LivestockContentModelView = {
 	cattleRepository: InitializedModel<CattleRepositoryModel>;
 	notifier: NotifierModel<LivestockNotificationType>;
-}
+};
 
 export type LivestockContentModel = ReadonlyModel<LivestockContentModelView>;

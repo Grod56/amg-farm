@@ -7,9 +7,9 @@ import {
 
 export type SignInNotificationType = "success" | "failure" | "pending";
 
-export interface SignInModelView {
+export type SignInModelView = {
 	notifier: NotifierModel<SignInNotificationType>;
-}
+};
 
 export type SignInModelInteraction = InputModelInteraction<
 	"GOOGLE",

@@ -6,12 +6,12 @@ import {
 } from "../../utilities/repositories/repository-model";
 import { CowModel, CowModelView, CowType } from "./cow";
 
-export interface CattleRepositoryModelView {
+export type CattleRepositoryModelView = {
 	cattle: CowModel[];
 	activeLocations: Location[];
 	allLocations: Location[];
 	cowTypes: { type: CowType }[];
-}
+};
 
 export type CattleRepositoryModelInteraction =
 	| RepositoryModelInteraction

@@ -1,3 +1,5 @@
+"use client";
+
 import { ModeledVoidComponent } from "@mvc-react/components";
 import {
 	NotificationToastModel,

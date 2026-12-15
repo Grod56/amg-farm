@@ -8,10 +8,10 @@ import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.share
 
 export type NotificationType = "pending" | "success" | "failure";
 
-export interface ForbiddenModelView {
+export type ForbiddenModelView = {
 	notifier: NotifierModel<NotificationType>;
 	router: AppRouterInstance;
-}
+};
 
 export type ForbiddenModelInteraction = InputModelInteraction<
 	"SIGN_OUT",

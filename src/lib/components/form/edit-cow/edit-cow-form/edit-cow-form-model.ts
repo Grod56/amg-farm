@@ -14,12 +14,12 @@ export type EditCowFormFields = {
 	location: Location;
 };
 
-export interface EditCowFormModelView {
+export type EditCowFormModelView = {
 	fields: EditCowFormFields;
 	cowToBeEdited: CowModel;
 	locations: Location[];
 	cowTypes: { type: CowType }[];
-}
+};
 
 export type EditCowFormModelInteraction =
 	| InputModelInteraction<

@@ -1,3 +1,5 @@
+"use client";
+
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { EditCowFormModel } from "./edit-cow-form-model";
 import Form from "react-bootstrap/Form";

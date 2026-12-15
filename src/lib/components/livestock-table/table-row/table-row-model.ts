@@ -5,11 +5,11 @@ import {
 	InteractiveModel,
 } from "@mvc-react/mvc";
 
-export interface TableRowModelView {
+export type TableRowModelView = {
 	rowNumber: number;
 	cow: CowModel;
 	isSelected: boolean;
-}
+};
 export type TableRowModelInteraction = InputModelInteraction<
 	"SELECT_COW",
 	{ cow: CowModel }

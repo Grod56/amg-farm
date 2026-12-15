@@ -1,3 +1,5 @@
+"use client";
+
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { AddCowDialogModel } from "./add-cow-dialog-model";
 import Modal from "react-bootstrap/Modal";

@@ -7,11 +7,11 @@ import {
 } from "@mvc-react/mvc";
 import { AddCowFormModelView } from "./add-cow-form/add-cow-form-model";
 
-export interface AddCowDialogModelView {
+export type AddCowDialogModelView = {
 	shown: boolean;
 	initialFormModelView: AddCowFormModelView;
 	formTools: AddCowFormTools;
-}
+};
 
 export type AddCowDialogModelInteraction =
 	| ModelInteraction<"CLOSE">

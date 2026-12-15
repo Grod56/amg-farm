@@ -3,13 +3,13 @@ import { ReadonlyModel } from "@mvc-react/mvc";
 
 export type CowType = "Bull" | "Ox" | "Steer" | "Cow" | "Heifer";
 
-export interface CowModelView {
+export type CowModelView = {
 	id: string;
 	name: string;
 	type: string;
 	tag: string;
 	dob: Date;
 	location: Location;
-}
+};
 
 export type CowModel = ReadonlyModel<CowModelView>;

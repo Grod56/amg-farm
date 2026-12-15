@@ -9,7 +9,7 @@ import {
 	ModelInteraction,
 } from "@mvc-react/mvc";
 
-export interface LivestockTableModelView {
+export type LivestockTableModelView = {
 	tableContent: {
 		cattle: CowModel[];
 		locations: Location[];
@@ -17,7 +17,7 @@ export interface LivestockTableModelView {
 	selectedCow?: CowModel;
 	selectedLocation: Location;
 	notification: Notification<LivestockNotificationType> | null;
-}
+};
 
 export type LivestockTableModelInteraction =
 	| InputModelInteraction<"CHANGE_LOCATION", { location: Location }>

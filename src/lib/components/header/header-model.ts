@@ -1,7 +1,7 @@
 import { ReadonlyModel } from "@mvc-react/mvc";
 
-export interface HeaderModelView {
+export type HeaderModelView = {
 	headerTitle: string;
-}
+};
 
 export type HeaderModel = ReadonlyModel<HeaderModelView>;

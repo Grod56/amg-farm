@@ -1,7 +1,7 @@
 import { ReadonlyModel } from "@mvc-react/mvc";
 
-export interface FooterModelView {
+export type FooterModelView = {
 	copyrightText: string;
-}
+};
 
 export type FooterModel = ReadonlyModel<FooterModelView>;

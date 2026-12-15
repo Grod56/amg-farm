@@ -1,6 +1,6 @@
 "use server";
 
-import { generateRegister } from "@/lib/utilities/server-actions/register-pdf";
+import { generateRegister } from "@/lib/server-actions/register-pdf";
 import BlobStream from "blob-stream";
 import { formatInTimeZone } from "date-fns-tz";
 import { headers } from "next/headers";

@@ -1,3 +1,5 @@
+"use client";
+
 import { editCowFormVIInterface } from "@/lib/implementations/models/edit-cow-form";
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { useInitializedStatefulInteractiveModel } from "@mvc-react/stateful";

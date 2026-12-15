@@ -16,11 +16,11 @@ export type AddCowFormFields = {
 	location: Location;
 };
 
-export interface AddCowFormModelView {
+export type AddCowFormModelView = {
 	locations: Location[];
 	cowTypes: { type: CowType }[];
 	fields: AddCowFormFields;
-}
+};
 
 export type AddCowFormModelInteraction =
 	| InputModelInteraction<
