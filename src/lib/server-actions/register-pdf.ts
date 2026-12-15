@@ -84,7 +84,7 @@ function writeTables(doc: PDFKit.PDFDocument, cowRecords: CowRecord[]) {
 
 	groupedCattle.entries().forEach(([, cowRecords], index) => {
 		doc.fontSize(12);
-		doc.font("Helvetica-Bold").text(`From ${cowRecords[0].location_name}`, {
+		doc.font("Helvetica-Bold").text(`At ${cowRecords[0].location_name}`, {
 			underline: true,
 		});
 		doc.fontSize(9.5);
