@@ -1,19 +1,19 @@
 import { ComponentList, ModeledVoidComponent } from "@mvc-react/components";
-import { EditableListTableModel } from "./editable-list-table";
 import {
-	InitializedModel,
-	Model,
-	ModelView,
-	newReadonlyModel,
+    InitializedModel,
+    ModelView,
+    newReadonlyModel
 } from "@mvc-react/mvc";
 import {
-	TableRowModelInteraction,
-	TableRowModel,
+    TableRowModel,
+    TableRowModelInteraction,
 } from "../../livestock-table/table-row/table-row-model";
 import TableRow from "../../livestock-table/table-row/TableRow";
+import { EditableListTableModel } from "./editable-list-table";
 
 const EditableListTable = function ({ model }) {
-	const { headings, items, selectedItem } = model.modelView;
+	const { modelView, interact } = model
+	const { headings, items, selectedItem } = modelView;
 
 	return (
 		<div className="h-full w-full overflow-y-auto">
@@ -34,12 +34,12 @@ const EditableListTable = function ({ model }) {
 					<ComponentList
 						model={newReadonlyModel({
 							Component: TableRow,
-							componentModels: cattle.map(
-								(cow, index) =>
+							componentModels: items.map(
+								(item, index) =>
 									({
 										modelView: {
-											cow: cow,
-											isSelected: selectedCow == cow,
+											cow: item,
+											isSelected: selectedItem == item,
 											rowNumber: index + 1,
 										},
 										interact: async function (
@@ -50,7 +50,7 @@ const EditableListTable = function ({ model }) {
 													const { cow: cowModel } =
 														interaction.input;
 													await interact({
-														type: "SELECT_COW",
+														type: "SELECT_ITEM",
 														input: {
 															cow: cowModel,
 														},
