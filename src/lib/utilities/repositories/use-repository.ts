@@ -1,3 +1,5 @@
+"use client";
+
 import { ModelView } from "@mvc-react/mvc";
 import {
 	StatifiableModel,

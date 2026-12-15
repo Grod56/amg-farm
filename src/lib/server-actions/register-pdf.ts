@@ -1,10 +1,10 @@
 "use server";
 
 import PDFDocument from "pdfkit";
-import { CowRecord } from "../../types/cow-record";
-import { retrieveCowRecords } from "../../server-actions/cattle-repository";
 import { IBlobStream } from "blob-stream";
 import { formatInTimeZone } from "date-fns-tz";
+import { retrieveCowRecords } from "./cattle-repository";
+import { CowRecord } from "../types/cow-record";
 
 export async function generateRegister(
 	destinationStream: IBlobStream,
