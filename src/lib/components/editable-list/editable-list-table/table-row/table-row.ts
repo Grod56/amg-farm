@@ -12,11 +12,11 @@ export type RowData<V extends ModelView> = {
 	data: ReactNode[];
 };
 
-export interface TableRowModelView<V extends ModelView> {
+export type TableRowModelView<V extends ModelView> = {
 	rowNumber: number;
 	rowData: RowData<V>;
 	isSelected: boolean;
-}
+};
 export type TableRowModelInteraction<V extends ModelView> =
 	InputModelInteraction<"SELECT_ITEM", { item: Item<V> }>;
 

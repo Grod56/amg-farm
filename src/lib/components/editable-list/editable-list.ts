@@ -10,12 +10,12 @@ import {
 type EditableListNotification = "success" | "pending" | "failure";
 export type Item<V extends ModelView> = InitializedModel<Model<V>>;
 
-export interface EditableListModelView<V extends ModelView> {
+export type EditableListModelView<V extends ModelView> = {
 	headings: string[];
 	items: Item<V>[];
 	selectedItem?: Item<V>;
 	tableNotification: Notification<EditableListNotification> | null;
-}
+};
 
 export type EditableListModelInteraction<V extends ModelView> =
 	| InputModelInteraction<"SELECT_ITEM", { item: Item<V> }>

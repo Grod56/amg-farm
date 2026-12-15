@@ -6,9 +6,9 @@ import {
 } from "@mvc-react/mvc";
 import { Notification } from "./notification";
 
-export interface NotifierModelView<T> {
+export type NotifierModelView<T> = {
 	notification: Notification<T> | null;
-}
+};
 
 export type NotifierModelInteraction<T> =
 	| InputModelInteraction<"NOTIFY", { notification: Notification<T> }>

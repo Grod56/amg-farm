@@ -1,9 +1,9 @@
 import { InteractiveModel, ModelInteraction, ModelView } from "@mvc-react/mvc";
 
-export interface EditableListActionsModelView<V extends ModelView> {
+export type EditableListActionsModelView<V extends ModelView> = {
 	selectedItem: V | null;
 	isPending: boolean;
-}
+};
 
 export type EditableListActionsModelInteraction =
 	| ModelInteraction<"ADD">
