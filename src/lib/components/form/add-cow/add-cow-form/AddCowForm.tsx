@@ -133,7 +133,7 @@ const AddCowForm = function ({ model }) {
 						}
 					/>
 					<br />
-					<div className="flex gap-3">
+					<div className="flex gap-2">
 						<Form.Select
 							required
 							defaultValue={location.name}
@@ -163,7 +163,7 @@ const AddCowForm = function ({ model }) {
 							]}
 						</Form.Select>
 						<button
-							className="flex min-w-fit p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
+							className="flex min-w-fit w-[2em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
 							type="button"
 							disabled={notification?.type == "submitting"}
 							onClick={() =>

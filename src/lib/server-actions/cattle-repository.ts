@@ -98,11 +98,13 @@ export async function editCow(cow: CowModel) {
 
 export async function addLocation(location: NewLocation) {
 	const { name } = cowLocationSchema.parse(location);
-	return (
+	const result = (
 		await neon()`
 		INSERT INTO "LocationTable"(name)
 		VALUES (${name})
 		ON CONFLICT(name) DO NOTHING
 		RETURNING *`
 	).rows;
+	console.log(result[0]);
+	return result;
 }
