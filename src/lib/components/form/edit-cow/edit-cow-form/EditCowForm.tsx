@@ -88,47 +88,27 @@ const EditCowForm = function ({ model }) {
 						}
 					/>
 					<br />
-					<div className="flex gap-2">
-						<Form.Select
-							defaultValue={type}
-							required
-							onChange={e =>
-								interact({
-									type: "UPDATE_FORM",
-									input: {
-										updatedFormFields: {
-											...fields,
-											type: e.target.value,
-										},
+					<Form.Select
+						defaultValue={type}
+						required
+						onChange={e =>
+							interact({
+								type: "UPDATE_FORM",
+								input: {
+									updatedFormFields: {
+										...fields,
+										type: e.target.value,
 									},
-								})
-							}
-						>
-							{[
-								...cowTypes.map((cowType, index) => (
-									<option key={index}>{cowType.type}</option>
-								)),
-							]}
-						</Form.Select>
-						<button
-							className="flex min-w-[3em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
-							type="button"
-							disabled={notification?.type == "submitting"}
-							onClick={() =>
-								addLocationDialog.interact({ type: "OPEN" })
-							}
-						>
-							{notification?.type == "submitting" ? (
-								<Spinner
-									animation="border"
-									color="white"
-									className="size-6!"
-								/>
-							) : (
-								<FontAwesomeIcon icon={faPlus} />
-							)}
-						</button>
-					</div>
+								},
+							})
+						}
+					>
+						{[
+							...cowTypes.map((cowType, index) => (
+								<option key={index}>{cowType.type}</option>
+							)),
+						]}
+					</Form.Select>
 					<br />
 					<Form.Control
 						type="text"
@@ -166,41 +146,63 @@ const EditCowForm = function ({ model }) {
 						}
 					/>
 					<br />
-					<Form.Select
-						name="locations"
-						id="edit-form-location-selector"
-						defaultValue={location.name}
-						required
-						onChange={event =>
-							interact({
-								type: "UPDATE_FORM",
-								input: {
-									updatedFormFields: {
-										...fields,
-										location: {
-											id: locationsMap.get(
-												event.target.value,
-											)!,
-											name: event.target.value,
+
+					<div className="flex gap-2">
+						<Form.Select
+							name="locations"
+							id="edit-form-location-selector"
+							value={location.name}
+							defaultValue={location.name}
+							required
+							onChange={event =>
+								interact({
+									type: "UPDATE_FORM",
+									input: {
+										updatedFormFields: {
+											...fields,
+											location: {
+												id: locationsMap.get(
+													event.target.value,
+												)!,
+												name: event.target.value,
+											},
 										},
 									},
-								},
-							})
-						}
-					>
-						{[
-							...locationsMap
-								.entries()
-								.map(([location_name, location_id]) => (
-									<option
-										key={location_id}
-										value={location_name}
-									>
-										{location_name}
-									</option>
-								)),
-						]}
-					</Form.Select>
+								})
+							}
+						>
+							{[
+								...locationsMap
+									.entries()
+									.map(([location_name, location_id]) => (
+										<option
+											key={location_id}
+											value={location_name}
+										>
+											{location_name}
+										</option>
+									)),
+							]}
+						</Form.Select>
+						<button
+							className="flex min-w-[3em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
+							type="button"
+							disabled={notification?.type == "submitting"}
+							onClick={() =>
+								addLocationDialog.interact({ type: "OPEN" })
+							}
+						>
+							{notification?.type == "submitting" ? (
+								<Spinner
+									animation="border"
+									color="white"
+									className="size-6!"
+								/>
+							) : (
+								<FontAwesomeIcon icon={faPlus} />
+							)}
+						</button>
+					</div>
 				</div>
 				{notification?.type == "failure" && (
 					<span className="text-red-800 text-center">
