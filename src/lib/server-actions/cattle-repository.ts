@@ -6,6 +6,7 @@ import { Location } from "@/lib/types/miscellaneous";
 import { CattleRepositoryModelView } from "@/lib/types/models/cattle-repository";
 import { CowModel, CowModelView, CowType } from "@/lib/types/models/cow";
 import { newReadonlyModel } from "@mvc-react/mvc";
+import { cowLocationSchema, NewLocation } from "../validation/cow";
 
 export async function getCattleRepositorySnapshot() {
 	const records = await retrieveCowRecords();
@@ -92,5 +93,16 @@ export async function editCow(cow: CowModel) {
 		UPDATE "CowTable" 
 		SET name = ${name}, tag = ${tag}, dob = ${dob}, location_id = ${location.id}, type = ${type}
 		WHERE id = ${id}`
+	).rows;
+}
+
+export async function addLocation(location: NewLocation) {
+	const { name } = cowLocationSchema.parse(location);
+	return (
+		await neon()`
+		INSERT INTO "LocationTable"(name)
+		VALUES (${name})
+		ON CONFLICT(name) DO NOTHING
+		RETURNING *`
 	).rows;
 }

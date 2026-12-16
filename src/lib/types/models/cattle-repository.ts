@@ -5,6 +5,7 @@ import {
 	RepositoryModelInteraction,
 } from "../../utilities/repositories/repository-model";
 import { CowModel, CowModelView, CowType } from "./cow";
+import { NewLocation } from "@/lib/validation/cow";
 
 export type CattleRepositoryModelView = {
 	cattle: CowModel[];
@@ -36,6 +37,14 @@ export type CattleRepositoryModelInteraction =
 			{
 				cowToBeRemoved: CowModel;
 				successCallback: () => void;
+				failureCallback: (error: unknown) => void;
+			}
+	  >
+	| InputModelInteraction<
+			"ADD_LOCATION",
+			{
+				newLocation: NewLocation;
+				successCallback: (location: Location) => void;
 				failureCallback: (error: unknown) => void;
 			}
 	  >;

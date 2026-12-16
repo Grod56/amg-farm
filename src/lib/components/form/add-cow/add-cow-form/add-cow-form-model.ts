@@ -1,5 +1,6 @@
 import { Location } from "@/lib/types/miscellaneous";
 import { CowModelView, CowType } from "@/lib/types/models/cow";
+import { NewLocation } from "@/lib/validation/cow";
 import {
 	InitializedModel,
 	InputModelInteraction,
@@ -27,6 +28,7 @@ export type AddCowFormModelInteraction =
 			"UPDATE_FORM",
 			{ updatedFormFields: AddCowFormFields }
 	  >
+	| InputModelInteraction<"ADD_LOCATION", { newLocation: NewLocation }>
 	| InputModelInteraction<
 			"SUBMIT",
 			{

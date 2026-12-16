@@ -6,6 +6,7 @@ import { RepositoryInteractionType } from "@/lib/utilities/repositories/reposito
 import { ViewInteractionInterface } from "@mvc-react/stateful";
 import {
 	addCow,
+	addLocation,
 	editCow,
 	getCattleRepositorySnapshot,
 	removeCow,
@@ -67,6 +68,23 @@ export const cattleRepositoryViewInteractionInterface: ViewInteractionInterface<
 					},
 					currentModelView,
 				);
+			}
+			case "ADD_LOCATION": {
+				const { newLocation, successCallback, failureCallback } =
+					interaction.input;
+				try {
+					await addLocation(newLocation);
+					successCallback();
+					return await this.produceModelView(
+						{
+							type: RepositoryInteractionType.RETRIEVE,
+						},
+						currentModelView,
+					);
+				} catch (error) {
+					failureCallback(error);
+					throw error;
+				}
 			}
 		}
 	},
