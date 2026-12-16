@@ -59,6 +59,10 @@ export function addCowFormVIInterface({
 					});
 					return {
 						...currentModelView,
+						locations: [
+							...currentModelView.locations,
+							await promise,
+						],
 						fields: {
 							...currentModelView.fields,
 							location: await promise,
@@ -76,18 +80,18 @@ export function addCowFormVIInterface({
 					} = interaction.input;
 
 					await formPendingCallback?.();
-					await pendingCallback?.();
+					pendingCallback?.();
 					await cattleRepository.interact({
 						type: "ADD_COW",
 						input: {
 							cowToBeAdded: cowToBeAdded,
 							async successCallback() {
 								await formSuccessCallback?.();
-								await successCallback?.(cowToBeAdded);
+								successCallback?.(cowToBeAdded);
 							},
 							async failureCallback(error) {
 								await formFailureCallback?.(error);
-								await failureCallback?.(error);
+								failureCallback?.(error);
 							},
 						},
 					});

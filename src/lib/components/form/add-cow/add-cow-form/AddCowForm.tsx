@@ -9,6 +9,7 @@ import { AddCowFormModel } from "./add-cow-form-model";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAddLocationDialog } from "@/lib/implementations/models/add-location-dialog";
 import AddLocationDialog from "@/lib/components/add-location-dialog/AddLocationDialog";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
 const AddCowForm = function ({ model }) {
 	const { interact, modelView } = model;
@@ -162,7 +163,7 @@ const AddCowForm = function ({ model }) {
 							]}
 						</Form.Select>
 						<button
-							className="flex w-fit p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
+							className="flex min-w-fit p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
 							type="button"
 							disabled={notification?.type == "submitting"}
 							onClick={() =>
@@ -176,7 +177,7 @@ const AddCowForm = function ({ model }) {
 									className="size-6!"
 								/>
 							) : (
-								<FontAwesomeIcon icon={"plus"} />
+								<FontAwesomeIcon icon={faPlus} />
 							)}
 						</button>
 					</div>
