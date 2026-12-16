@@ -164,7 +164,7 @@ const AddCowForm = function ({ model }) {
 							]}
 						</Form.Select>
 						<button
-							className="flex min-w-[2em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
+							className="flex min-w-[3em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
 							type="button"
 							disabled={notification?.type == "submitting"}
 							onClick={() =>
