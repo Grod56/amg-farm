@@ -30,8 +30,6 @@ export function addLocationDialogVIInterface(
 					if (!currentModelView)
 						throw new Error("Model not initialized");
 					await addLocationCallback(interaction.input.form);
-					// const [result] = await addLocation(interaction.input.form)
-					// successCallback?.({id: result.id, name: result.name})
 					return { ...currentModelView, isOpen: false };
 				}
 			}
