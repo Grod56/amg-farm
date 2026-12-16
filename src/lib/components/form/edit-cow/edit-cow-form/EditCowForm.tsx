@@ -24,10 +24,9 @@ const EditCowForm = function ({ model }) {
 		"submitting" | "failure"
 	> | null>(null);
 
-	const addLocationDialog = useAddLocationDialog(
-		async newLocation =>
-			await interact({ type: "ADD_LOCATION", input: { newLocation } }),
-	);
+	const addLocationDialog = useAddLocationDialog(async newLocation => {
+		await interact({ type: "ADD_LOCATION", input: { newLocation } });
+	});
 
 	return (
 		<>
@@ -152,7 +151,7 @@ const EditCowForm = function ({ model }) {
 							required
 							value={location.name}
 							defaultValue={location.name}
-							onChange={event =>
+							onChange={e =>
 								interact({
 									type: "UPDATE_FORM",
 									input: {
@@ -160,9 +159,9 @@ const EditCowForm = function ({ model }) {
 											...fields,
 											location: {
 												id: locationsMap.get(
-													event.target.value,
+													e.target.value,
 												)!,
-												name: event.target.value,
+												name: e.target.value,
 											},
 										},
 									},
@@ -170,16 +169,11 @@ const EditCowForm = function ({ model }) {
 							}
 						>
 							{[
-								...locationsMap
-									.entries()
-									.map(([location_name, location_id]) => (
-										<option
-											key={location_id}
-											value={location_name}
-										>
-											{location_name}
-										</option>
-									)),
+								...locations.map(location => (
+									<option key={location.id}>
+										{location.name}
+									</option>
+								)),
 							]}
 						</Form.Select>
 						<button
