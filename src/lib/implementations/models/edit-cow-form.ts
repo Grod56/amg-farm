@@ -2,6 +2,7 @@ import {
 	EditCowFormModelInteraction,
 	EditCowFormModelView,
 } from "@/lib/components/form/edit-cow/edit-cow-form/edit-cow-form-model";
+import { Location } from "@/lib/types/miscellaneous";
 import { CattleRepositoryModel } from "@/lib/types/models/cattle-repository";
 import { CowModel } from "@/lib/types/models/cow";
 import { ViewInteractionInterface } from "@mvc-react/stateful";
@@ -11,6 +12,8 @@ export type EditCowFormTools = {
 	successCallback?: (updatedCow: CowModel) => void | Promise<void>;
 	failureCallback?: (error: unknown) => void | Promise<void>;
 	pendingCallback?: () => void | Promise<void>;
+	addLocationSuccessCallback?: (location: Location) => void;
+	addLocationFailureCallback?: (error: unknown) => void;
 };
 
 export function editCowFormVIInterface({
@@ -18,6 +21,8 @@ export function editCowFormVIInterface({
 	successCallback,
 	failureCallback,
 	pendingCallback,
+	addLocationSuccessCallback,
+	addLocationFailureCallback,
 }: EditCowFormTools): ViewInteractionInterface<
 	EditCowFormModelView,
 	EditCowFormModelInteraction
@@ -32,6 +37,37 @@ export function editCowFormVIInterface({
 						...currentModelView,
 						fields: interaction.input.updatedFormFields,
 					};
+				case "ADD_LOCATION": {
+					if (!currentModelView)
+						throw new Error("Form model view is uninitialized");
+					const { promise, resolve, reject } =
+						Promise.withResolvers<Location>();
+					await cattleRepository.interact({
+						type: "ADD_LOCATION",
+						input: {
+							newLocation: interaction.input.newLocation,
+							successCallback(location) {
+								addLocationSuccessCallback?.(location);
+								resolve(location);
+							},
+							failureCallback(error) {
+								addLocationFailureCallback?.(error);
+								reject(error);
+							},
+						},
+					});
+					return {
+						...currentModelView,
+						locations: [
+							...currentModelView.locations,
+							await promise,
+						],
+						fields: {
+							...currentModelView.fields,
+							location: await promise,
+						},
+					};
+				}
 				case "SUBMIT": {
 					if (!currentModelView)
 						throw new Error("Form model view is uninitialized");

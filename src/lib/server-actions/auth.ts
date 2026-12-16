@@ -18,6 +18,11 @@ export async function getProtectedResource<T>(
 	resourceEndpoint: string,
 ) {
 	const user = await getUser();
+	if (
+		process.env.VERCEL_ENV !== "production" && //TODO: Revisit
+		process.env.IS_PROTECTION_OFF
+	)
+		return resource();
 	if (!user) redirect(`/sign-in?endpoint=${resourceEndpoint}`);
 
 	if (await isAuthorized(user)) {

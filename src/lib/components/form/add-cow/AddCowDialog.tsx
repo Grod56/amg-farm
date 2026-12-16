@@ -21,7 +21,7 @@ const AddCowDialog = function ({ model }) {
 				...formTools,
 				async successCallback(cow) {
 					await interact({ type: "CLOSE" });
-					await formTools.successCallback?.(cow);
+					formTools.successCallback?.(cow);
 				},
 			}),
 			{ ...initialFormModelView },
