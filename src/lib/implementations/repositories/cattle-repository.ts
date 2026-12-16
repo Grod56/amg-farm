@@ -73,8 +73,8 @@ export const cattleRepositoryViewInteractionInterface: ViewInteractionInterface<
 				const { newLocation, successCallback, failureCallback } =
 					interaction.input;
 				try {
-					await addLocation(newLocation);
-					successCallback();
+					const [result] = await addLocation(newLocation);
+					successCallback({ id: result.id, name: result.name });
 					return await this.produceModelView(
 						{
 							type: RepositoryInteractionType.RETRIEVE,
