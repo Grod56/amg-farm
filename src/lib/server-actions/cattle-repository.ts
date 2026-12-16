@@ -105,6 +105,5 @@ export async function addLocation(location: NewLocation) {
 		ON CONFLICT(name) DO NOTHING
 		RETURNING *`
 	).rows;
-	console.log(result[0]);
 	return result;
 }

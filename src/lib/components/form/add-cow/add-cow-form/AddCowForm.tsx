@@ -136,6 +136,7 @@ const AddCowForm = function ({ model }) {
 					<div className="flex gap-2">
 						<Form.Select
 							required
+							value={location.name}
 							defaultValue={location.name}
 							onChange={e =>
 								interact({
