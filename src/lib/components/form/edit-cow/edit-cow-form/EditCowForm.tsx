@@ -149,8 +149,8 @@ const EditCowForm = function ({ model }) {
 					<div className="flex gap-2">
 						<Form.Select
 							required
-							value={location.name}
-							defaultValue={location.name}
+							value={fields.location.name}
+							defaultValue={fields.location.name}
 							onChange={e =>
 								interact({
 									type: "UPDATE_FORM",
