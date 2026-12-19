@@ -16,8 +16,8 @@ const EditCowDialog = function ({ model }) {
 			editCowFormVIInterface({
 				...formTools,
 				async successCallback(cow) {
-					await interact({ type: "CLOSE" });
 					await formTools.successCallback?.(cow);
+					await interact({ type: "CLOSE" });
 				},
 			}),
 			{
