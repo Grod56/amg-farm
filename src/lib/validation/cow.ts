@@ -27,8 +27,6 @@ export const cowSchema = z.object({
 	),
 	dob: z.iso.date({ error: getInvalidMessage("Date of Birth") }),
 	location: cowLocationSchema.extend({
-		id: z
-			.string({ error: "Location ID is not a string" })
-			.nonempty({ error: getEmptyStringMessage("Cow type") }),
+		id: z.number(),
 	}),
 });

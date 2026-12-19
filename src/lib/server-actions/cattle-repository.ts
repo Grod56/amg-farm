@@ -27,7 +27,7 @@ export async function getCattleRepositorySnapshot() {
 				tag: record.tag,
 				dob: new Date(record.dob),
 				location: {
-					id: record.location_id,
+					id: Number(record.location_id),
 					name: record.location_name,
 				},
 			}),
@@ -35,7 +35,7 @@ export async function getCattleRepositorySnapshot() {
 		activeLocations: [
 			...new Set(
 				records.map(record => ({
-					id: record.location_id,
+					id: Number(record.location_id),
 					name: record.location_name,
 				})),
 			),

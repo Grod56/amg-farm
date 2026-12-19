@@ -36,7 +36,7 @@ const EditCowForm = function ({ model }) {
 			location,
 		},
 	});
-	const locationsMap = new Map<string, string>(
+	const locationsMap = new Map<string, number>(
 		locations.map(location => [location.name, location.id]),
 	);
 	const maxDate = format(new Date(), "yyyy-MM-dd");
