@@ -155,7 +155,7 @@ const EditCowForm = function ({ model }) {
 								},
 								fieldState: { error },
 							}) => (
-								<>
+								<div className="grow flex flex-col gap-2">
 									<Form.Select
 										required
 										ref={ref}
@@ -187,7 +187,7 @@ const EditCowForm = function ({ model }) {
 											</span>
 										</>
 									)}
-								</>
+								</div>
 							)}
 						/>
 						<button
