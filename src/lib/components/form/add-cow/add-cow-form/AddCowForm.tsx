@@ -16,7 +16,7 @@ const AddCowForm = function ({ model }) {
 	const { locations, cowTypes, fields } = modelView;
 	const { name, type, tag, dob, location } = fields;
 	const maxDate = Intl.DateTimeFormat("sv-SE").format(new Date());
-	const locationsMap = new Map<string, string>(
+	const locationsMap = new Map<string, number>(
 		locations.map(location => [location.name, location.id]),
 	);
 	const [notification, setNotification] = useState<Notification<
