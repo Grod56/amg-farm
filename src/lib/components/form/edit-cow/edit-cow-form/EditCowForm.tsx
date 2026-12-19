@@ -46,7 +46,13 @@ const EditCowForm = function ({ model }) {
 	> | null>(null);
 
 	const addLocationDialog = useAddLocationDialog(async newLocation => {
-		await interact({ type: "ADD_LOCATION", input: { newLocation } });
+		await interact({
+			type: "ADD_LOCATION",
+			input: {
+				newLocation,
+				successCallback: location => setValue("location", location),
+			},
+		});
 	});
 
 	useEffect(() => {

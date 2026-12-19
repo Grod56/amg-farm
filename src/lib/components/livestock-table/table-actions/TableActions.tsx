@@ -17,7 +17,7 @@ const TableActions = function ({ model }) {
 				className="focus-visible:outline-none"
 				name="locations"
 				id="location-selector"
-				disabled={isPending}
+				disabled
 				value={selectedLocation.name}
 				onChange={event =>
 					interact({

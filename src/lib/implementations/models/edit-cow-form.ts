@@ -42,6 +42,7 @@ export function editCowFormVIInterface({
 							newLocation: interaction.input.newLocation,
 							successCallback(location) {
 								addLocationSuccessCallback?.(location);
+								interaction.input.successCallback?.(location);
 								resolve(location);
 							},
 							failureCallback(error) {

@@ -23,7 +23,13 @@ export type EditCowFormModelView = {
 };
 
 export type EditCowFormModelInteraction =
-	| InputModelInteraction<"ADD_LOCATION", { newLocation: NewLocation }>
+	| InputModelInteraction<
+			"ADD_LOCATION",
+			{
+				newLocation: NewLocation;
+				successCallback?: (location: Location) => void;
+			}
+	  >
 	| InputModelInteraction<
 			"SUBMIT",
 			{
