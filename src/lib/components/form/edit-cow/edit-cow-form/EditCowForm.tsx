@@ -3,22 +3,43 @@
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { EditCowFormModel } from "./edit-cow-form-model";
 import Form from "react-bootstrap/Form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Notification } from "@/lib/types/models/notification";
 import Spinner from "react-bootstrap/Spinner";
 import AddLocationDialog from "@/lib/components/add-location-dialog/AddLocationDialog";
 import { useAddLocationDialog } from "@/lib/implementations/models/add-location-dialog";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { cowSchema } from "@/lib/validation/cow";
+import { format } from "date-fns-tz";
 
 const EditCowForm = function ({ model }) {
 	const { interact, modelView } = model;
-	const { fields, locations, cowTypes, cowToBeEdited } = modelView;
+	const { locations, cowTypes, cowToBeEdited } = modelView;
 	const { id, name, type, tag, dob, location } = cowToBeEdited.modelView;
+	const {
+		control,
+		register,
+		handleSubmit,
+		reset,
+		setValue,
+		formState: { errors },
+	} = useForm({
+		resolver: zodResolver(cowSchema),
+		defaultValues: {
+			name,
+			dob: format(dob, "yyyy-MM-dd"),
+			type,
+			tag,
+			location,
+		},
+	});
 	const locationsMap = new Map<string, string>(
 		locations.map(location => [location.name, location.id]),
 	);
-	const maxDate = Intl.DateTimeFormat("sv-SE").format(new Date());
+	const maxDate = format(new Date(), "yyyy-MM-dd");
 
 	const [notification, setNotification] = useState<Notification<
 		"submitting" | "failure"
@@ -28,33 +49,27 @@ const EditCowForm = function ({ model }) {
 		await interact({ type: "ADD_LOCATION", input: { newLocation } });
 	});
 
+	useEffect(() => {
+		reset({
+			name,
+			dob: format(dob, "yyyy-MM-dd"),
+			type,
+			tag,
+			location,
+		});
+	}, [dob, location, name, reset, tag, type]);
+
 	return (
 		<>
 			<AddLocationDialog model={addLocationDialog} />
 			<Form
 				className="flex flex-col gap-4"
-				onSubmit={e => {
-					e.preventDefault();
-					const {
-						name: updatedName,
-						type: updatedType,
-						tag: updatedTag,
-						dob: updatedDob,
-						location: updatedLocation,
-					} = fields;
-					interact({
+				onSubmit={handleSubmit(async form => {
+					await interact({
 						type: "SUBMIT",
 						input: {
-							updatedCow: {
-								modelView: {
-									id,
-									name: updatedName.trim(),
-									dob: updatedDob,
-									type: updatedType,
-									tag: updatedTag.trim(),
-									location: updatedLocation,
-								},
-							},
+							id,
+							updatedCow: form,
 							pendingCallback() {
 								setNotification({ type: "submitting" });
 							},
@@ -66,116 +81,115 @@ const EditCowForm = function ({ model }) {
 							},
 						},
 					});
-				}}
+				})}
 			>
 				<div className="flex flex-col">
 					<Form.Control
-						type="text"
-						defaultValue={name}
+						{...register("name")}
 						placeholder="Name"
 						required
-						onChange={e =>
-							interact({
-								type: "UPDATE_FORM",
-								input: {
-									updatedFormFields: {
-										...fields,
-										name: e.target.value,
-									},
-								},
-							})
-						}
 					/>
 					<br />
-					<Form.Select
-						defaultValue={type}
-						required
-						onChange={e =>
-							interact({
-								type: "UPDATE_FORM",
-								input: {
-									updatedFormFields: {
-										...fields,
-										type: e.target.value,
-									},
-								},
-							})
-						}
-					>
+					{errors.name && (
+						<>
+							<br />
+							<span className="text-red-800 text-center">
+								{errors.name.message}
+							</span>
+						</>
+					)}
+					<Form.Select {...register("type")}>
 						{[
 							...cowTypes.map((cowType, index) => (
 								<option key={index}>{cowType.type}</option>
 							)),
 						]}
 					</Form.Select>
+					{errors.type && (
+						<>
+							<br />
+							<span className="text-red-800 text-center">
+								{errors.type.message}
+							</span>
+						</>
+					)}
+					<br />
+					<Form.Control {...register("tag")} />
+					{errors.tag && (
+						<>
+							<br />
+							<span className="text-red-800 text-center">
+								{errors.tag.message}
+							</span>
+						</>
+					)}
 					<br />
 					<Form.Control
-						type="text"
-						defaultValue={tag}
-						placeholder="Tag"
-						onChange={e =>
-							interact({
-								type: "UPDATE_FORM",
-								input: {
-									updatedFormFields: {
-										...fields,
-										tag: e.target.value,
-									},
-								},
-							})
-						}
-					/>
-					<br />
-					<Form.Control
+						{...register("dob")}
 						type="date"
 						placeholder="Date of Birth"
-						required
-						defaultValue={Intl.DateTimeFormat("sv-SE").format(dob)} // TODO: eww...
 						max={maxDate}
-						onChange={event =>
-							interact({
-								type: "UPDATE_FORM",
-								input: {
-									updatedFormFields: {
-										...fields,
-										dob: new Date(event.target.value),
-									},
-								},
-							})
-						}
 					/>
+					{errors.dob && (
+						<>
+							<br />
+							<span className="text-red-800 text-center">
+								{errors.dob.message}
+							</span>
+						</>
+					)}
 					<br />
 
 					<div className="flex gap-2">
-						<Form.Select
-							required
-							value={fields.location.name}
-							defaultValue={fields.location.name}
-							onChange={e =>
-								interact({
-									type: "UPDATE_FORM",
-									input: {
-										updatedFormFields: {
-											...fields,
-											location: {
-												id: locationsMap.get(
-													e.target.value,
-												)!,
-												name: e.target.value,
-											},
-										},
-									},
-								})
-							}
-						>
-							{[
-								...locations.map(location => (
-									<option key={location.id}>
-										{location.name}
-									</option>
-								)),
-							]}
-						</Form.Select>
+						<Controller
+							control={control}
+							name="location"
+							render={({
+								field: {
+									name,
+									value,
+									onChange,
+									onBlur,
+									ref,
+									disabled,
+								},
+								fieldState: { error },
+							}) => (
+								<>
+									<Form.Select
+										required
+										ref={ref}
+										name={name}
+										value={value.name}
+										disabled={disabled}
+										defaultValue={value.name}
+										onChange={e => {
+											const name = e.target.value;
+											const id = locationsMap.get(name)!;
+											setValue("location", { id, name });
+											onChange();
+										}}
+										onBlur={onBlur}
+									>
+										{[
+											...locations.map(location => (
+												<option key={location.id}>
+													{location.name}
+												</option>
+											)),
+										]}
+									</Form.Select>
+									{error && (
+										<>
+											<br />
+											<span className="text-red-800 text-center">
+												{error.message}
+											</span>
+										</>
+									)}
+								</>
+							)}
+						/>
 						<button
 							className="flex min-w-[3em] p-2 items-center justify-center gap-2 rounded-lg! text-white bg-gray-700 disabled:bg-gray-400 hover:bg-gray-800"
 							type="button"

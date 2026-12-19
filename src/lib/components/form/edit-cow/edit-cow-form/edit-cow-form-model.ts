@@ -1,6 +1,6 @@
 import { Location } from "@/lib/types/miscellaneous";
-import { CowModel, CowType } from "@/lib/types/models/cow";
-import { NewLocation } from "@/lib/validation/cow";
+import { CowModel, CowModelView, CowType } from "@/lib/types/models/cow";
+import { NewCow, NewLocation } from "@/lib/validation/cow";
 import {
 	InitializedModel,
 	InputModelInteraction,
@@ -23,15 +23,12 @@ export type EditCowFormModelView = {
 };
 
 export type EditCowFormModelInteraction =
-	| InputModelInteraction<
-			"UPDATE_FORM",
-			{ updatedFormFields: EditCowFormFields }
-	  >
 	| InputModelInteraction<"ADD_LOCATION", { newLocation: NewLocation }>
 	| InputModelInteraction<
 			"SUBMIT",
 			{
-				updatedCow: CowModel;
+				id: CowModelView["id"];
+				updatedCow: NewCow;
 				pendingCallback?: () => void | Promise<void>;
 				successCallback?: () => void | Promise<void>;
 				failureCallback?: (error: unknown) => void | Promise<void>;

@@ -5,6 +5,7 @@ import {
 import { Location } from "@/lib/types/miscellaneous";
 import { CattleRepositoryModel } from "@/lib/types/models/cattle-repository";
 import { CowModel } from "@/lib/types/models/cow";
+import { newReadonlyModel } from "@mvc-react/mvc";
 import { ViewInteractionInterface } from "@mvc-react/stateful";
 
 export type EditCowFormTools = {
@@ -30,13 +31,6 @@ export function editCowFormVIInterface({
 	return {
 		produceModelView: async (interaction, currentModelView) => {
 			switch (interaction.type) {
-				case "UPDATE_FORM":
-					if (!currentModelView)
-						throw new Error("Form model view is uninitialized");
-					return {
-						...currentModelView,
-						fields: interaction.input.updatedFormFields,
-					};
 				case "ADD_LOCATION": {
 					if (!currentModelView)
 						throw new Error("Form model view is uninitialized");
@@ -72,6 +66,7 @@ export function editCowFormVIInterface({
 					if (!currentModelView)
 						throw new Error("Form model view is uninitialized");
 					const {
+						id,
 						updatedCow,
 						failureCallback: formFailureCallback,
 						pendingCallback: formPendingCallback,
@@ -83,10 +78,18 @@ export function editCowFormVIInterface({
 					await cattleRepository.interact({
 						type: "EDIT_COW",
 						input: {
-							updatedCow: updatedCow,
+							id,
+							updatedCow,
 							async successCallback() {
 								await formSuccessCallback?.();
-								await successCallback?.(updatedCow);
+								await successCallback?.(
+									newReadonlyModel({
+										...updatedCow,
+										id,
+										tag: updatedCow.tag ?? "",
+										dob: new Date(updatedCow.dob),
+									}),
+								);
 							},
 							async failureCallback(error) {
 								await formFailureCallback?.(error);
