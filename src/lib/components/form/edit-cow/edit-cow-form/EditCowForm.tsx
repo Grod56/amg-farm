@@ -143,7 +143,7 @@ const EditCowForm = function ({ model }) {
 					<div className="flex gap-2">
 						<Controller
 							control={control}
-							name="location"
+							name="location.name"
 							render={({
 								field: {
 									name,
@@ -153,16 +153,15 @@ const EditCowForm = function ({ model }) {
 									ref,
 									disabled,
 								},
-								fieldState: { error },
 							}) => (
-								<div className="grow flex flex-col gap-2">
+								<>
 									<Form.Select
 										required
 										ref={ref}
 										name={name}
-										value={value.name}
+										value={value}
 										disabled={disabled}
-										defaultValue={value.name}
+										defaultValue={value}
 										onChange={e => {
 											onChange(e);
 											const name = e.target.value;
@@ -179,15 +178,7 @@ const EditCowForm = function ({ model }) {
 											)),
 										]}
 									</Form.Select>
-									{error && (
-										<>
-											<br />
-											<span className="text-red-800 text-center">
-												{error.message}
-											</span>
-										</>
-									)}
-								</div>
+								</>
 							)}
 						/>
 						<button
@@ -209,6 +200,21 @@ const EditCowForm = function ({ model }) {
 							)}
 						</button>
 					</div>
+					{errors.location && (
+						<>
+							<br />
+							{errors.location.name && (
+								<span className="text-red-800 text-center">
+									{errors.location.name.message}
+								</span>
+							)}
+							{errors.location.id && (
+								<span className="text-red-800 text-center">
+									{errors.location.id.message}
+								</span>
+							)}
+						</>
+					)}
 				</div>
 				{notification?.type == "failure" && (
 					<span className="text-red-800 text-center">
