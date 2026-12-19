@@ -14,10 +14,10 @@ const TableActions = function ({ model }) {
 	return (
 		<div className="flex gap-7 justify-between w-full">
 			<select
-				className="focus-visible:outline-none"
+				className="focus-visible:outline-none max-w-5/10"
 				name="locations"
 				id="location-selector"
-				disabled
+				disabled={isPending}
 				value={selectedLocation.name}
 				onChange={event =>
 					interact({
