@@ -164,10 +164,10 @@ const EditCowForm = function ({ model }) {
 										disabled={disabled}
 										defaultValue={value.name}
 										onChange={e => {
+											onChange(e);
 											const name = e.target.value;
 											const id = locationsMap.get(name)!;
 											setValue("location", { id, name });
-											onChange();
 										}}
 										onBlur={onBlur}
 									>
