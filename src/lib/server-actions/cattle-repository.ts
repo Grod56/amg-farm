@@ -63,13 +63,7 @@ export async function retrieveAllCowTypes() {
 	return records.rows as { type: CowType }[];
 }
 
-export async function addCow({
-	name,
-	type,
-	tag,
-	dob,
-	location,
-}: Omit<CowModelView, "id">) {
+export async function addCow({ name, type, tag, dob, location }: NewCow) {
 	const processedTag = tag == "" ? null : tag;
 	return (
 		await neon()`
