@@ -1,24 +1,31 @@
 "use client";
 
-import { ModeledVoidComponent } from "@mvc-react/components";
-import { EditCowFormModel } from "./edit-cow-form-model";
-import Form from "react-bootstrap/Form";
-import { useEffect, useState } from "react";
-import { Notification } from "@/lib/types/models/notification";
-import Spinner from "react-bootstrap/Spinner";
 import AddLocationDialog from "@/lib/components/add-location-dialog/AddLocationDialog";
 import { useAddLocationDialog } from "@/lib/implementations/models/add-location-dialog";
+import { Location } from "@/lib/types/miscellaneous";
+import { CowModel } from "@/lib/types/models/cow";
+import { Notification } from "@/lib/types/models/notification";
+import { cowSchema, NewCow } from "@/lib/validation/cow";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { cowSchema } from "@/lib/validation/cow";
+import { ModeledVoidComponent } from "@mvc-react/components";
 import { format } from "date-fns-tz";
+import { useEffect, useMemo, useState } from "react";
+import Form from "react-bootstrap/Form";
+import Spinner from "react-bootstrap/Spinner";
+import { Controller, useForm } from "react-hook-form";
+import { CowFormModel } from "./cow-form-model";
 
-const EditCowForm = function ({ model }) {
+const CowForm = function ({ model }) {
 	const { interact, modelView } = model;
 	const { locations, cowTypes, cowToBeEdited } = modelView;
-	const { id, name, type, tag, dob, location } = cowToBeEdited.modelView;
+	const defaultLocation = locations[0];
+	const defaultCowType = cowTypes[0].type;
+	const formDefaults = useMemo(
+		() => getFormDefaults(defaultLocation, defaultCowType),
+		[defaultCowType, defaultLocation],
+	);
 	const {
 		control,
 		register,
@@ -28,13 +35,7 @@ const EditCowForm = function ({ model }) {
 		formState: { errors },
 	} = useForm({
 		resolver: zodResolver(cowSchema),
-		defaultValues: {
-			name,
-			dob: format(dob, "yyyy-MM-dd"),
-			type,
-			tag,
-			location,
-		},
+		defaultValues: formDefaults,
 	});
 	const locationsMap = new Map<string, number>(
 		locations.map(location => [location.name, location.id]),
@@ -56,14 +57,8 @@ const EditCowForm = function ({ model }) {
 	});
 
 	useEffect(() => {
-		reset({
-			name,
-			dob: format(dob, "yyyy-MM-dd"),
-			type,
-			tag,
-			location,
-		});
-	}, [dob, location, name, reset, tag, type]);
+		reset(formDefaults);
+	}, [formDefaults, reset]);
 
 	return (
 		<>
@@ -74,8 +69,8 @@ const EditCowForm = function ({ model }) {
 					await interact({
 						type: "SUBMIT",
 						input: {
-							id,
-							updatedCow: form,
+							id: cowToBeEdited?.modelView.id,
+							cow: form,
 							pendingCallback() {
 								setNotification({ type: "submitting" });
 							},
@@ -239,14 +234,31 @@ const EditCowForm = function ({ model }) {
 								color="white"
 								className="size-6!"
 							/>
-						) : (
+						) : cowToBeEdited ? (
 							"Update Cow"
+						) : (
+							"Add Cow"
 						)}
 					</button>
 				</div>
 			</Form>
 		</>
 	);
-} as ModeledVoidComponent<EditCowFormModel>;
+} as ModeledVoidComponent<CowFormModel>;
 
-export default EditCowForm;
+export default CowForm;
+
+function getFormDefaults(
+	defaultLocation: Location,
+	defaultCowType: string,
+	cowToBeEdited?: CowModel,
+) {
+	const cowToBeEditedModelView = cowToBeEdited?.modelView;
+	return {
+		name: cowToBeEditedModelView?.name ?? "",
+		dob: format(cowToBeEditedModelView?.dob ?? new Date(), "yyyy-MM-dd"),
+		type: cowToBeEditedModelView?.type ?? defaultCowType,
+		tag: cowToBeEditedModelView?.tag ?? "",
+		location: cowToBeEditedModelView?.location ?? defaultLocation,
+	} satisfies NewCow;
+}

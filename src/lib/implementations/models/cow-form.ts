@@ -1,32 +1,31 @@
 import {
-	EditCowFormModelInteraction,
-	EditCowFormModelView,
-} from "@/lib/components/form/edit-cow/edit-cow-form/edit-cow-form-model";
+	CowFormModelInteraction,
+	CowFormModelView,
+} from "@/lib/components/form/cow/cow-form/cow-form-model";
 import { Location } from "@/lib/types/miscellaneous";
 import { CattleRepositoryModel } from "@/lib/types/models/cattle-repository";
-import { CowModel } from "@/lib/types/models/cow";
-import { newReadonlyModel } from "@mvc-react/mvc";
+import { NewCow } from "@/lib/validation/cow";
 import { ViewInteractionInterface } from "@mvc-react/stateful";
 
-export type EditCowFormTools = {
+export type CowFormTools = {
 	cattleRepository: CattleRepositoryModel;
-	successCallback?: (updatedCow: CowModel) => void | Promise<void>;
-	failureCallback?: (error: unknown) => void | Promise<void>;
-	pendingCallback?: () => void | Promise<void>;
+	successCallback?: (cow: NewCow) => void;
+	failureCallback?: (error: unknown) => void;
+	pendingCallback?: () => void;
 	addLocationSuccessCallback?: (location: Location) => void;
 	addLocationFailureCallback?: (error: unknown) => void;
 };
 
-export function editCowFormVIInterface({
+export function cowFormVIInterface({
 	cattleRepository,
 	successCallback,
 	failureCallback,
 	pendingCallback,
 	addLocationSuccessCallback,
 	addLocationFailureCallback,
-}: EditCowFormTools): ViewInteractionInterface<
-	EditCowFormModelView,
-	EditCowFormModelInteraction
+}: CowFormTools): ViewInteractionInterface<
+	CowFormModelView,
+	CowFormModelInteraction
 > {
 	return {
 		produceModelView: async (interaction, currentModelView) => {
@@ -57,10 +56,6 @@ export function editCowFormVIInterface({
 							...currentModelView.locations,
 							await promise,
 						],
-						fields: {
-							...currentModelView.fields,
-							location: await promise,
-						},
 					};
 				}
 				case "SUBMIT": {
@@ -68,36 +63,46 @@ export function editCowFormVIInterface({
 						throw new Error("Form model view is uninitialized");
 					const {
 						id,
-						updatedCow,
+						cow,
 						failureCallback: formFailureCallback,
 						pendingCallback: formPendingCallback,
 						successCallback: formSuccessCallback,
 					} = interaction.input;
 
-					await formPendingCallback?.();
-					await pendingCallback?.();
-					await cattleRepository.interact({
-						type: "EDIT_COW",
-						input: {
-							id,
-							updatedCow,
-							async successCallback() {
-								await formSuccessCallback?.();
-								await successCallback?.(
-									newReadonlyModel({
-										...updatedCow,
+					formPendingCallback?.();
+					pendingCallback?.();
+					await cattleRepository.interact(
+						id
+							? {
+									type: "EDIT_COW",
+									input: {
 										id,
-										tag: updatedCow.tag ?? "",
-										dob: new Date(updatedCow.dob),
-									}),
-								);
-							},
-							async failureCallback(error) {
-								await formFailureCallback?.(error);
-								await failureCallback?.(error);
-							},
-						},
-					});
+										updatedCow: cow,
+										async successCallback() {
+											formSuccessCallback?.();
+											successCallback?.(cow);
+										},
+										async failureCallback(error) {
+											formFailureCallback?.(error);
+											failureCallback?.(error);
+										},
+									},
+								}
+							: {
+									type: "ADD_COW",
+									input: {
+										cowToBeAdded: cow,
+										async successCallback() {
+											formSuccessCallback?.();
+											successCallback?.(cow);
+										},
+										async failureCallback(error) {
+											formFailureCallback?.(error);
+											failureCallback?.(error);
+										},
+									},
+								},
+					);
 					return currentModelView;
 				}
 			}

@@ -1,16 +1,10 @@
-import {
-	EditCowDialogModelInteraction,
-	EditCowDialogModelView,
-} from "@/lib/components/form/edit-cow/edit-cow-dialog-model";
 import { ViewInteractionInterface } from "@mvc-react/stateful";
-import { EditCowFormTools } from "./edit-cow-form";
+import { CowFormTools } from "./cow-form";
+import { CowDialogModelInteraction, CowDialogModelView } from "@/lib/components/form/cow/cow-dialog-model";
 
-export function editCowDialogVIInterface(
-	formTools: EditCowFormTools,
-): ViewInteractionInterface<
-	EditCowDialogModelView,
-	EditCowDialogModelInteraction
-> {
+export function cowDialogVIInterface(
+	formTools: CowFormTools,
+): ViewInteractionInterface<CowDialogModelView, CowDialogModelInteraction> {
 	return {
 		produceModelView: async (interaction, currentModelView) => {
 			switch (interaction.type) {
@@ -18,7 +12,7 @@ export function editCowDialogVIInterface(
 					const { cowToBeEdited, locations, cowTypes } =
 						interaction.input;
 					return {
-						cowToBeEdited: cowToBeEdited,
+						cowToBeEdited,
 						cowTypes,
 						locations,
 						formTools,

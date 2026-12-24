@@ -1,28 +1,26 @@
 "use client";
 
-import { editCowFormVIInterface } from "@/lib/implementations/models/edit-cow-form";
+import { cowFormVIInterface } from "@/lib/implementations/models/cow-form";
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { useInitializedStatefulInteractiveModel } from "@mvc-react/stateful";
 import Modal from "react-bootstrap/Modal";
-import { EditCowDialogModel } from "./edit-cow-dialog-model";
-import EditCowForm from "./edit-cow-form/EditCowForm";
+import CowForm from "./cow-form/CowForm";
+import { CowDialogModel } from "./cow-dialog-model";
 
-const EditCowDialog = function ({ model }) {
+const CowDialog = function ({ model }) {
 	const { interact, modelView } = model;
 	const { shown, locations, cowToBeEdited, cowTypes, formTools } = modelView;
-	const { name, tag, type, location, dob } = cowToBeEdited.modelView;
 	const { modelView: formModelView, interact: formModelInteract } =
 		useInitializedStatefulInteractiveModel(
-			editCowFormVIInterface({
+			cowFormVIInterface({
 				...formTools,
 				async successCallback(cow) {
-					await formTools.successCallback?.(cow);
+					formTools.successCallback?.(cow);
 					await interact({ type: "CLOSE" });
 				},
 			}),
 			{
 				cowToBeEdited,
-				fields: { name, type, tag, dob, location },
 				locations,
 				cowTypes,
 			},
@@ -42,10 +40,12 @@ const EditCowDialog = function ({ model }) {
 				closeButton
 				closeVariant="white"
 			>
-				<Modal.Title>Edit Cow</Modal.Title>
+				<Modal.Title>
+					{cowToBeEdited ? "Edit Cow" : "Add Cow"}
+				</Modal.Title>
 			</Modal.Header>
 			<Modal.Body>
-				<EditCowForm
+				<CowForm
 					model={{
 						modelView: { ...formModelView, cowToBeEdited },
 						interact: formModelInteract,
@@ -54,6 +54,6 @@ const EditCowDialog = function ({ model }) {
 			</Modal.Body>
 		</Modal>
 	);
-} as ModeledVoidComponent<EditCowDialogModel>;
+} as ModeledVoidComponent<CowDialogModel>;
 
-export default EditCowDialog;
+export default CowDialog;

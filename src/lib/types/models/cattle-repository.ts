@@ -19,7 +19,7 @@ export type CattleRepositoryModelInteraction =
 	| InputModelInteraction<
 			"ADD_COW",
 			{
-				cowToBeAdded: Omit<CowModelView, "id">;
+				cowToBeAdded: NewCow;
 				successCallback: () => void;
 				failureCallback: (error: unknown) => void;
 			}
