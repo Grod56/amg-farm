@@ -78,11 +78,11 @@ export function cowFormVIInterface({
 									input: {
 										id,
 										updatedCow: cow,
-										async successCallback() {
+										successCallback() {
 											formSuccessCallback?.();
 											successCallback?.(cow);
 										},
-										async failureCallback(error) {
+										failureCallback(error) {
 											formFailureCallback?.(error);
 											failureCallback?.(error);
 										},
@@ -92,11 +92,11 @@ export function cowFormVIInterface({
 									type: "ADD_COW",
 									input: {
 										cowToBeAdded: cow,
-										async successCallback() {
+										successCallback() {
 											formSuccessCallback?.();
 											successCallback?.(cow);
 										},
-										async failureCallback(error) {
+										failureCallback(error) {
 											formFailureCallback?.(error);
 											failureCallback?.(error);
 										},

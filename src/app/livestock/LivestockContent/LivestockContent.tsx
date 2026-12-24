@@ -54,6 +54,7 @@ const LivestockContent = function ({ model }) {
 				});
 			},
 			async successCallback(cow) {
+				await submitSuccessCallback();
 				await notifier.interact({
 					type: "NOTIFY",
 					input: {
@@ -63,7 +64,6 @@ const LivestockContent = function ({ model }) {
 						},
 					},
 				});
-				await submitSuccessCallback();
 			},
 			async failureCallback() {
 				await notifier.interact({

@@ -39,11 +39,11 @@ export function removeCowDialogVIInterface(
 						type: "REMOVE_COW",
 						input: {
 							cowToBeRemoved: cow,
-							async successCallback() {
-								await successCallback?.(cow);
+							successCallback() {
+								successCallback?.(cow);
 							},
-							async failureCallback(error) {
-								await failureCallback?.(error);
+							failureCallback(error) {
+								failureCallback?.(error);
 							},
 						},
 					});

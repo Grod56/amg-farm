@@ -14,9 +14,9 @@ const CowDialog = function ({ model }) {
 		useInitializedStatefulInteractiveModel(
 			cowFormVIInterface({
 				...formTools,
-				async successCallback(cow) {
+				successCallback(cow) {
 					formTools.successCallback?.(cow);
-					await interact({ type: "CLOSE" });
+					interact({ type: "CLOSE" });
 				},
 			}),
 			{
