@@ -54,9 +54,9 @@ export const cattleRepositoryViewInteractionInterface: ViewInteractionInterface<
 				);
 			}
 			case "EDIT_COW": {
-				const { updatedCow, successCallback, failureCallback } =
+				const { id, updatedCow, successCallback, failureCallback } =
 					interaction.input;
-				await editCow(updatedCow)
+				await editCow(id, updatedCow)
 					.then(successCallback)
 					.catch(error => {
 						failureCallback(error);

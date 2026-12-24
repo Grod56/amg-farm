@@ -5,7 +5,7 @@ import {
 	RepositoryModelInteraction,
 } from "../../utilities/repositories/repository-model";
 import { CowModel, CowModelView, CowType } from "./cow";
-import { NewLocation } from "@/lib/validation/cow";
+import { NewCow, NewLocation } from "@/lib/validation/cow";
 
 export type CattleRepositoryModelView = {
 	cattle: CowModel[];
@@ -19,7 +19,7 @@ export type CattleRepositoryModelInteraction =
 	| InputModelInteraction<
 			"ADD_COW",
 			{
-				cowToBeAdded: Omit<CowModelView, "id">;
+				cowToBeAdded: NewCow;
 				successCallback: () => void;
 				failureCallback: (error: unknown) => void;
 			}
@@ -27,7 +27,8 @@ export type CattleRepositoryModelInteraction =
 	| InputModelInteraction<
 			"EDIT_COW",
 			{
-				updatedCow: CowModel;
+				id: CowModelView["id"];
+				updatedCow: NewCow;
 				successCallback: () => void;
 				failureCallback: (error: unknown) => void;
 			}

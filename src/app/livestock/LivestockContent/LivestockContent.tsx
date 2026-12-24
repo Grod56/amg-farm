@@ -2,14 +2,12 @@
 
 import { ModeledVoidComponent } from "@mvc-react/components";
 import { LivestockContentModel } from "./livestock-content-model";
-import AddCowDialog from "@/lib/components/form/add-cow/AddCowDialog";
-import EditCowDialog from "@/lib/components/form/edit-cow/EditCowDialog";
+import CowDialog from "@/lib/components/form/cow/CowDialog";
 import RemoveCowDialog from "@/lib/components/form/remove-cow/RemoveCowDialog";
 import LivestockTable from "@/lib/components/livestock-table/LivestockTable";
 import { ToastNotificationType } from "@/lib/components/notification-toast/notification-toast-model";
 import NotificationToast from "@/lib/components/notification-toast/NotificationToast";
-import { addCowDialogVIInterface } from "@/lib/implementations/models/add-cow-dialog";
-import { editCowDialogVIInterface } from "@/lib/implementations/models/edit-cow-dialog";
+import { cowDialogVIInterface } from "@/lib/implementations/models/cow-dialog";
 import { livestockTableVIInterface } from "@/lib/implementations/models/livestock-table";
 import { notificationToastVIInterface } from "@/lib/implementations/models/notification-toast";
 import { removeCowDialogVIInterface } from "@/lib/implementations/models/remove-cow-dialog";
@@ -46,8 +44,8 @@ const LivestockContent = function ({ model }) {
 	const submitSuccessCallback = async () => {
 		await livestockTable.interact({ type: "RESET_SELECTED_COW" });
 	};
-	const addCowDialog = useNewStatefulInteractiveModel(
-		addCowDialogVIInterface({
+	const cowDialog = useNewStatefulInteractiveModel(
+		cowDialogVIInterface({
 			cattleRepository,
 			async pendingCallback() {
 				await notifier.interact({
@@ -56,44 +54,16 @@ const LivestockContent = function ({ model }) {
 				});
 			},
 			async successCallback(cow) {
+				await submitSuccessCallback();
 				await notifier.interact({
 					type: "NOTIFY",
 					input: {
 						notification: {
-							text: `${cow.name} successfully added`,
+							text: `${cow.name} successfully ${cowDialog.modelView?.cowToBeEdited ? "updated" : "added"}`,
 							type: "success",
 						},
 					},
 				});
-				await submitSuccessCallback();
-			},
-			async failureCallback() {
-				await notifier.interact({
-					type: "CLEAR",
-				});
-			},
-		}),
-	);
-	const editCowDialog = useNewStatefulInteractiveModel(
-		editCowDialogVIInterface({
-			cattleRepository,
-			async pendingCallback() {
-				await notifier.interact({
-					type: "NOTIFY",
-					input: { notification: { type: "pending" } },
-				});
-			},
-			async successCallback(cow) {
-				await notifier.interact({
-					type: "NOTIFY",
-					input: {
-						notification: {
-							text: `${cow.modelView.name} successfully updated`,
-							type: "success",
-						},
-					},
-				});
-				await submitSuccessCallback();
 			},
 			async failureCallback() {
 				await notifier.interact({
@@ -142,22 +112,11 @@ const LivestockContent = function ({ model }) {
 		),
 	);
 	const addCowCallback = async () => {
-		await addCowDialog.interact({
+		await cowDialog.interact({
 			type: "OPEN",
 			input: {
-				initialFormModelView: {
-					locations: repositoryModelView.allLocations,
-					cowTypes: repositoryModelView.cowTypes,
-					fields: {
-						name: "",
-						type: repositoryModelView.cowTypes[0].type,
-						tag: "",
-						dob: new Date(),
-						location:
-							livestockTable.modelView.selectedLocation ??
-							repositoryModelView.allLocations[0],
-					},
-				},
+				locations: repositoryModelView.allLocations,
+				cowTypes: repositoryModelView.cowTypes,
 			},
 		});
 	};
@@ -170,7 +129,7 @@ const LivestockContent = function ({ model }) {
 		});
 	};
 	const editCowCallback = async (cow: CowModel) => {
-		await editCowDialog.interact({
+		await cowDialog.interact({
 			type: "OPEN",
 			input: {
 				cowToBeEdited: cow,
@@ -240,19 +199,19 @@ const LivestockContent = function ({ model }) {
 	return (
 		<>
 			<LivestockTable model={livestockTable} />
-			{addCowDialog.modelView && (
-				<AddCowDialog
+			{cowDialog.modelView && (
+				<CowDialog
 					model={{
-						...addCowDialog,
-						modelView: addCowDialog.modelView,
+						...cowDialog,
+						modelView: cowDialog.modelView,
 					}}
 				/>
 			)}
-			{editCowDialog.modelView && (
-				<EditCowDialog
+			{cowDialog.modelView && (
+				<CowDialog
 					model={{
-						...editCowDialog,
-						modelView: editCowDialog.modelView,
+						...cowDialog,
+						modelView: cowDialog.modelView,
 					}}
 				/>
 			)}

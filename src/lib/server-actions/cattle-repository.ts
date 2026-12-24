@@ -6,7 +6,12 @@ import { Location } from "@/lib/types/miscellaneous";
 import { CattleRepositoryModelView } from "@/lib/types/models/cattle-repository";
 import { CowModel, CowModelView, CowType } from "@/lib/types/models/cow";
 import { newReadonlyModel } from "@mvc-react/mvc";
-import { cowLocationSchema, NewLocation } from "../validation/cow";
+import {
+	cowLocationSchema,
+	cowSchema,
+	NewCow,
+	NewLocation,
+} from "../validation/cow";
 
 export async function getCattleRepositorySnapshot() {
 	const records = await retrieveCowRecords();
@@ -22,7 +27,7 @@ export async function getCattleRepositorySnapshot() {
 				tag: record.tag,
 				dob: new Date(record.dob),
 				location: {
-					id: record.location_id,
+					id: Number(record.location_id),
 					name: record.location_name,
 				},
 			}),
@@ -30,7 +35,7 @@ export async function getCattleRepositorySnapshot() {
 		activeLocations: [
 			...new Set(
 				records.map(record => ({
-					id: record.location_id,
+					id: Number(record.location_id),
 					name: record.location_name,
 				})),
 			),
@@ -58,13 +63,7 @@ export async function retrieveAllCowTypes() {
 	return records.rows as { type: CowType }[];
 }
 
-export async function addCow({
-	name,
-	type,
-	tag,
-	dob,
-	location,
-}: Omit<CowModelView, "id">) {
+export async function addCow({ name, type, tag, dob, location }: NewCow) {
 	const processedTag = tag == "" ? null : tag;
 	return (
 		await neon()`
@@ -86,8 +85,8 @@ export async function removeCow(
 	).rows;
 }
 
-export async function editCow(cow: CowModel) {
-	const { id, name, tag, dob, location, type } = cow.modelView;
+export async function editCow(id: string, cow: NewCow) {
+	const { name, tag, dob, location, type } = cowSchema.parse(cow);
 	return (
 		await neon()`
 		UPDATE "CowTable" 

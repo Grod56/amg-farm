@@ -7,14 +7,14 @@ import { TableActionsModel } from "./table-actions-model";
 const TableActions = function ({ model }) {
 	const { interact, modelView } = model;
 	const { locations, selectedLocation, selectedCow, isPending } = modelView;
-	const locationsMap = new Map<string, string>(
+	const locationsMap = new Map<string, number>(
 		locations.map(location => [location.name, location.id]),
 	);
 
 	return (
 		<div className="flex gap-7 justify-between w-full">
 			<select
-				className="focus-visible:outline-none"
+				className="focus-visible:outline-none max-w-5/10"
 				name="locations"
 				id="location-selector"
 				disabled={isPending}
