@@ -10,7 +10,7 @@ import { CowDialogModel } from "./cow-dialog-model";
 const CowDialog = function ({ model }) {
 	const { interact, modelView } = model;
 	const { shown, locations, cowToBeEdited, cowTypes, formTools } = modelView;
-	const { modelView: formModelView, interact: formModelInteract } =
+	const { interact: formModelInteract } =
 		useInitializedStatefulInteractiveModel(
 			cowFormVIInterface({
 				...formTools,
@@ -47,7 +47,7 @@ const CowDialog = function ({ model }) {
 			<Modal.Body>
 				<CowForm
 					model={{
-						modelView: { ...formModelView, cowToBeEdited },
+						modelView: { cowToBeEdited, cowTypes, locations },
 						interact: formModelInteract,
 					}}
 				/>

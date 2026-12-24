@@ -23,8 +23,8 @@ const CowForm = function ({ model }) {
 	const defaultLocation = locations[0];
 	const defaultCowType = cowTypes[0].type;
 	const formDefaults = useMemo(
-		() => getFormDefaults(defaultLocation, defaultCowType),
-		[defaultCowType, defaultLocation],
+		() => getFormDefaults(defaultLocation, defaultCowType, cowToBeEdited),
+		[cowToBeEdited, defaultCowType, defaultLocation],
 	);
 	const {
 		control,
@@ -115,7 +115,7 @@ const CowForm = function ({ model }) {
 						</>
 					)}
 					<br />
-					<Form.Control {...register("tag")} />
+					<Form.Control {...register("tag")} placeholder="Tag" />
 					{errors.tag && (
 						<>
 							<br />
@@ -190,15 +190,7 @@ const CowForm = function ({ model }) {
 								addLocationDialog.interact({ type: "OPEN" })
 							}
 						>
-							{notification?.type == "submitting" ? (
-								<Spinner
-									animation="border"
-									color="white"
-									className="size-6!"
-								/>
-							) : (
-								<FontAwesomeIcon icon={faPlus} />
-							)}
+							<FontAwesomeIcon icon={faPlus} />
 						</button>
 					</div>
 					{errors.location && (
