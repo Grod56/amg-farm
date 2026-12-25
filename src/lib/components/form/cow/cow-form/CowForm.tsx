@@ -92,7 +92,7 @@ const CowForm = function ({ model }) {
 						required
 					/>
 					{errors.name && (
-						<span className="text-red-800 text-sm mt-2">
+						<span className="text-red-800 text-sm mt-3">
 							{errors.name.message}
 						</span>
 					)}
@@ -105,14 +105,14 @@ const CowForm = function ({ model }) {
 						]}
 					</Form.Select>
 					{errors.type && (
-						<span className="text-red-800 text-sm mt-2">
+						<span className="text-red-800 text-sm mt-3">
 							{errors.type.message}
 						</span>
 					)}
 					<br />
 					<Form.Control {...register("tag")} placeholder="Tag" />
 					{errors.tag && (
-						<span className="text-red-800 text-sm mt-2">
+						<span className="text-red-800 text-sm mt-3">
 							{errors.tag.message}
 						</span>
 					)}
@@ -124,7 +124,7 @@ const CowForm = function ({ model }) {
 						max={maxDate}
 					/>
 					{errors.dob && (
-						<span className="text-red-800 text-sm mt-2">
+						<span className="text-red-800 text-sm mt-3">
 							{errors.dob.message}
 						</span>
 					)}
@@ -184,12 +184,12 @@ const CowForm = function ({ model }) {
 					{errors.location && (
 						<>
 							{errors.location.name && (
-								<span className="text-red-800 text-sm mt-2">
+								<span className="text-red-800 text-sm mt-3">
 									{errors.location.name.message}
 								</span>
 							)}
 							{errors.location.id && (
-								<span className="text-red-800 text-sm mt-2">
+								<span className="text-red-800 text-sm mt-3">
 									{errors.location.id.message}
 								</span>
 							)}
@@ -197,7 +197,7 @@ const CowForm = function ({ model }) {
 					)}
 				</div>
 				{notification?.type == "failure" && (
-					<span className="text-red-800 text-sm mt-2">
+					<span className="text-red-800 text-sm mt-3">
 						{notification.text}
 					</span>
 				)}
