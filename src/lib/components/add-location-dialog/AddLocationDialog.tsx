@@ -60,7 +60,7 @@ const AddLocationDialog = function ({ model }) {
 							placeholder="Location Name"
 						/>
 						{errors.name && (
-							<span className="text-red-800 text-sm">
+							<span className="text-red-800 text-sm mt-2">
 								{errors.name.message}
 							</span>
 						)}

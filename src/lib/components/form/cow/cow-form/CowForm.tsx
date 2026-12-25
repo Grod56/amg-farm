@@ -92,12 +92,9 @@ const CowForm = function ({ model }) {
 						required
 					/>
 					{errors.name && (
-						<>
-							<br />
-							<span className="text-red-800 text-sm">
-								{errors.name.message}
-							</span>
-						</>
+						<span className="text-red-800 text-sm mt-2">
+							{errors.name.message}
+						</span>
 					)}
 					<br />
 					<Form.Select {...register("type")}>
@@ -108,22 +105,16 @@ const CowForm = function ({ model }) {
 						]}
 					</Form.Select>
 					{errors.type && (
-						<>
-							<br />
-							<span className="text-red-800 text-sm">
-								{errors.type.message}
-							</span>
-						</>
+						<span className="text-red-800 text-sm mt-2">
+							{errors.type.message}
+						</span>
 					)}
 					<br />
 					<Form.Control {...register("tag")} placeholder="Tag" />
 					{errors.tag && (
-						<>
-							<br />
-							<span className="text-red-800 text-sm">
-								{errors.tag.message}
-							</span>
-						</>
+						<span className="text-red-800 text-sm mt-2">
+							{errors.tag.message}
+						</span>
 					)}
 					<br />
 					<Form.Control
@@ -133,12 +124,9 @@ const CowForm = function ({ model }) {
 						max={maxDate}
 					/>
 					{errors.dob && (
-						<>
-							<br />
-							<span className="text-red-800 text-sm">
-								{errors.dob.message}
-							</span>
-						</>
+						<span className="text-red-800 text-sm mt-2">
+							{errors.dob.message}
+						</span>
 					)}
 					<br />
 					<div className="flex gap-2">
@@ -195,14 +183,13 @@ const CowForm = function ({ model }) {
 					</div>
 					{errors.location && (
 						<>
-							<br />
 							{errors.location.name && (
-								<span className="text-red-800 text-sm">
+								<span className="text-red-800 text-sm mt-2">
 									{errors.location.name.message}
 								</span>
 							)}
 							{errors.location.id && (
-								<span className="text-red-800 text-sm">
+								<span className="text-red-800 text-sm mt-2">
 									{errors.location.id.message}
 								</span>
 							)}
@@ -210,7 +197,7 @@ const CowForm = function ({ model }) {
 					)}
 				</div>
 				{notification?.type == "failure" && (
-					<span className="text-red-800 text-sm">
+					<span className="text-red-800 text-sm mt-2">
 						{notification.text}
 					</span>
 				)}
