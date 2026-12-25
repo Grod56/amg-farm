@@ -90,15 +90,15 @@ const CowForm = function ({ model }) {
 						placeholder="Name"
 						required
 					/>
-					<br />
 					{errors.name && (
 						<>
 							<br />
-							<span className="text-red-800 text-center">
+							<span className="text-red-800 text-sm">
 								{errors.name.message}
 							</span>
 						</>
 					)}
+					<br />
 					<Form.Select {...register("type")}>
 						{[
 							...cowTypes.map((cowType, index) => (
@@ -109,7 +109,7 @@ const CowForm = function ({ model }) {
 					{errors.type && (
 						<>
 							<br />
-							<span className="text-red-800 text-center">
+							<span className="text-red-800 text-sm">
 								{errors.type.message}
 							</span>
 						</>
@@ -119,7 +119,7 @@ const CowForm = function ({ model }) {
 					{errors.tag && (
 						<>
 							<br />
-							<span className="text-red-800 text-center">
+							<span className="text-red-800 text-sm">
 								{errors.tag.message}
 							</span>
 						</>
@@ -134,13 +134,12 @@ const CowForm = function ({ model }) {
 					{errors.dob && (
 						<>
 							<br />
-							<span className="text-red-800 text-center">
+							<span className="text-red-800 text-sm">
 								{errors.dob.message}
 							</span>
 						</>
 					)}
 					<br />
-
 					<div className="flex gap-2">
 						<Controller
 							control={control}
@@ -197,12 +196,12 @@ const CowForm = function ({ model }) {
 						<>
 							<br />
 							{errors.location.name && (
-								<span className="text-red-800 text-center">
+								<span className="text-red-800 text-sm">
 									{errors.location.name.message}
 								</span>
 							)}
 							{errors.location.id && (
-								<span className="text-red-800 text-center">
+								<span className="text-red-800 text-sm">
 									{errors.location.id.message}
 								</span>
 							)}
@@ -210,7 +209,7 @@ const CowForm = function ({ model }) {
 					)}
 				</div>
 				{notification?.type == "failure" && (
-					<span className="text-red-800 text-center">
+					<span className="text-red-800 text-sm">
 						{notification.text}
 					</span>
 				)}

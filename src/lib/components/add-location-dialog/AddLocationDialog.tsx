@@ -54,15 +54,18 @@ const AddLocationDialog = function ({ model }) {
 						interact({ type: "CLOSE" });
 					})}
 				>
-					<Form.Group className="flex flex-col gap-4">
+					<Form.Group className="flex flex-col">
 						<Form.Control
 							{...register("name")}
 							placeholder="Location Name"
 						/>
 						{errors.name && (
-							<span className="text-red-800 text-center">
-								{errors.name.message}
-							</span>
+							<>
+								<br />
+								<span className="text-red-800 text-sm">
+									{errors.name.message}
+								</span>
+							</>
 						)}
 					</Form.Group>
 
