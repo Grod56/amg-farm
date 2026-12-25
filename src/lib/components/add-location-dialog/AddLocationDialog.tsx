@@ -60,12 +60,9 @@ const AddLocationDialog = function ({ model }) {
 							placeholder="Location Name"
 						/>
 						{errors.name && (
-							<>
-								<br />
-								<span className="text-red-800 text-sm">
-									{errors.name.message}
-								</span>
-							</>
+							<span className="text-red-800 text-sm">
+								{errors.name.message}
+							</span>
 						)}
 					</Form.Group>
 

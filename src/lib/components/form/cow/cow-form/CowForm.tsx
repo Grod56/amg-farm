@@ -36,6 +36,7 @@ const CowForm = function ({ model }) {
 	} = useForm({
 		resolver: zodResolver(cowSchema),
 		defaultValues: formDefaults,
+		mode: "onChange",
 	});
 	const locationsMap = new Map<string, number>(
 		locations.map(location => [location.name, location.id]),
